@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahya Sree Bollinkala, computer science portfolio</title>
+<meta name="description" content="Computer science undergraduate building machine learning tools that spot fake news and phishing email.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e8ece4;--ink:#1d2547;--red:#c43d22;--mark:#eadf5c;--moss:#4d6351;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#171b2c;--ink:#e6e8df;--red:#ff8266;--mark:#6b6420;--moss:#9db8a1;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:300 1.15rem/1.6 Newsreader,Georgia,serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--red);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.wrap{max-width:70rem;margin:auto;padding:0 6vw}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;font-size:1rem}
+nav div{display:flex;gap:1.6rem}
+h1{font-weight:300;font-size:clamp(3.2rem,11vw,8.5rem);line-height:.92;letter-spacing:-.035em;margin:12vh 0 2rem}
+h1 span{display:block}
+h1 span+span{padding-left:14%;font-style:italic}
+.intro{max-width:31rem;margin-left:36%;font-size:1.35rem}
+.hand{font-family:Caveat,cursive;font-size:1.45rem;line-height:1.15;color:var(--red)}
+h2{font-weight:300;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:2rem}
+section{margin-top:9rem}
+.specimen{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:center}
+.letter{background:#fbfbf6;color:#1d2547;padding:2.5rem;transform:rotate(-1.4deg);box-shadow:8px 10px 0 var(--moss)}
+.letter p{margin-bottom:1rem}
+.letter b{font-weight:400;transition:background-size .5s;background:linear-gradient(#eadf5c,#eadf5c) left/0 100% no-repeat}
+.on .letter b{background-size:100% 100%}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:1.5px solid currentColor;border-radius:50% 46% 52% 48%;padding:.8rem 1.8rem;margin-top:1.5rem}
+.notes{list-style:none;visibility:hidden}
+.on .notes{visibility:visible}
+.notes li{margin-bottom:1.2rem;transform:rotate(-2deg)}
+.work{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem 3rem;padding:3rem 0;border-top:1px solid var(--ink)}
+.work h3{font-weight:400;font-size:2rem;line-height:1.1}
+.work p+p{margin-top:1rem}
+.tools{font-style:italic;color:var(--moss);margin-top:.8rem}
+.work.alt{margin-left:9%}
+.about{margin-left:22%;max-width:40rem}
+.about p{margin-bottom:1.2rem}
+dl{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem;max-width:52rem}
+dt{font-style:italic;color:var(--moss)}
+footer{margin-top:9rem;padding:4rem 0 3rem;border-top:1px solid var(--ink)}
+.mail{display:block;font-size:clamp(1.3rem,4.6vw,3.4rem);overflow-wrap:anywhere;margin:1rem 0 2rem}
+@media (max-width:740px){
+.intro,.about,.work.alt{margin-left:0}
+.specimen,.work{grid-template-columns:1fr}
+h1 span+span{padding-left:6%}
+dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#top">Lahya Sree Bollinkala</a><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<header id="top">
+<h1><span>Reading between</span><span>the lines.</span></h1>
+<p class="intro">I’m Lahya, a computer science undergraduate in Andhra Pradesh. I build machine learning tools that help tell what’s genuine from what’s trying to fool you.</p>
+</header>
+<main>
+<section class="specimen" id="specimen">
+<div>
+<div class="letter">
+<p>Subject: <b>URGENT: your account closes today</b></p>
+<p><b>Dear valued customer,</b></p>
+<p>We noticed unusual activity. <b>Confirm your password within 2 hours</b> at <b>secure-bank-verify.example</b> to keep access.</p>
+<p>Security Team</p>
+</div>
+<button type="button" aria-pressed="false" id="toggle">Mark the warning signs</button>
+</div>
+<div>
+<ul class="notes hand" aria-live="polite">
+<li>Pressure in the subject line</li>
+<li>It doesn’t know your name</li>
+<li>A deadline, plus a request for your password</li>
+<li>A web address that only sounds official</li>
+</ul>
+<p>A made-up email showing the kind of clues that phishing detection looks for.</p>
+</div>
+</section>
+
+<section id="work">
+<h2>Selected work</h2>
+<article class="work">
+<div><h3>Fake news detection</h3><p class="tools">Python, NLP, Scikit-learn, 2026</p></div>
+<div><p>A machine learning pipeline that classifies news articles as real or fake.</p>
+<p>I cleaned and prepared the text, turned it into features with TF-IDF, trained several models and compared them on accuracy, precision, recall, F1-score and confusion matrices.</p></div>
+</article>
+<article class="work alt">
+<div><h3>Phishing email detection</h3><p class="tools">Python, NLP, Scikit-learn, 2026</p></div>
+<div><p>A system that reads both the words of an email and its metadata to flag phishing.</p>
+<p>I trained Logistic Regression, Random Forest, Naive Bayes and Neural Network models, then studied which features mattered most in order to improve detection.</p></div>
+</article>
+</section>
+
+<section class="about" id="about">
+<h2>About me</h2>
+<p>I’m studying for a B.Tech in Computer Science and Engineering at University College of Engineering, JNTUK, Narasaraopet. I like building software that solves a practical problem, and I’m looking to deepen my hands-on development experience.</p>
+<p>In 2026 I was a remote AI and machine learning intern at the Indian Institute of Computing and Technology (IICT), where I developed the two detection systems above.</p>
+</section>
+
+<section>
+<h2>What I work with</h2>
+<dl>
+<dt>Languages</dt><dd>Python, Java, C, JavaScript, HTML and CSS, SQL</dd>
+<dt>Foundations</dt><dd>Data structures, algorithms, object-oriented programming, databases, operating systems, computer networks</dd>
+<dt>Tools</dt><dd>GitHub, VS Code, Jupyter Notebook, Microsoft Office</dd>
+<dt>With people</dt><dd>Communication, teamwork, problem solving, adaptability</dd>
+</dl>
+</section>
+</main>
+<footer id="contact">
+<p class="hand">Have a role or a project in mind?</p>
+<a class="mail" href="mailto:bollinkalalahyasree2005@gmail.com">bollinkalalahyasree2005@gmail.com</a>
+<p><a href="https://www.linkedin.com/in/lahyasreebollinkala">Find me on LinkedIn</a></p>
+</footer>
+</div>
+<script>
+const b=document.getElementById('toggle');
+b.onclick=()=>{const on=document.getElementById('specimen').classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Clear the marks':'Mark the warning signs'};
+</script>
+</body>
+</html>
